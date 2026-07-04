@@ -19,5 +19,19 @@ public class AutorAssembler implements RepresentationModelAssembler<Autor, Entit
         Link selfLink = linkTo(methodOn(AutorController.class).getAutorById(autor.getIdAutor())).withSelfRel();
         Link librosLink = linkTo(methodOn(LibroController.class).getLibrosByAutor(autor.getIdAutor())).withRel("libros-del-autor");
         return EntityModel.of(autor, selfLink, librosLink);
+    } 
+
+    public EntityModel<Autor> toModelWithUpdateAndDeleteLinks(Autor autor) {
+        Link selfLink = linkTo(methodOn(AutorController.class).getAutorById(autor.getIdAutor())).withSelfRel();
+        Link librosLink = linkTo(methodOn(LibroController.class).getLibrosByAutor(autor.getIdAutor())).withRel("libros-del-autor");
+        Link updateLink = linkTo(methodOn(AutorController.class).updateAutor(autor.getIdAutor(), autor)).withRel("actualizar-autor");
+        Link deleteLink = linkTo(methodOn(AutorController.class).deleteAutor(autor.getIdAutor())).withRel("eliminar-autor");
+        return EntityModel.of(autor, selfLink, librosLink, updateLink, deleteLink);
     }
+
+    public EntityModel<Autor> toModelWithSelfLink(Autor autor) {
+        Link selfLink = linkTo(methodOn(AutorController.class).getAutorById(autor.getIdAutor())).withSelfRel();
+        return EntityModel.of(autor, selfLink);
+    }
+
 }

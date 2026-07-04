@@ -20,4 +20,12 @@ public class ClienteAssembler implements RepresentationModelAssembler<Cliente, E
         Link pedidosLink = linkTo(methodOn(PedidoController.class).getPedidosByCliente(cliente.getIdCliente())).withRel("pedidos-del-cliente");
         return EntityModel.of(cliente, selfLink, pedidosLink);
     }
+
+    public EntityModel<Cliente> toModelWithUpdateAndDeleteLinks(Cliente cliente) {
+        Link selfLink = linkTo(methodOn(ClienteController.class).getClienteById(cliente.getIdCliente())).withSelfRel();
+        Link pedidosLink = linkTo(methodOn(PedidoController.class).getPedidosByCliente(cliente.getIdCliente())).withRel("pedidos-del-cliente");
+        Link updateLink = linkTo(methodOn(ClienteController.class).updateCliente(cliente.getIdCliente(), cliente)).withRel("actualizar-cliente");
+        Link deleteLink = linkTo(methodOn(ClienteController.class).deleteCliente(cliente.getIdCliente())).withRel("eliminar-cliente");
+        return EntityModel.of(cliente, selfLink, pedidosLink, updateLink, deleteLink);
+    }
 }

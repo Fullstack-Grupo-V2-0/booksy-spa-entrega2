@@ -13,9 +13,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.booksyspa.dto.LoginRequest;
 import com.example.booksyspa.integration.AuthClient;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/v2/auth")
 @CrossOrigin("*")
+
+@Tag(name = "Autenticación", description = "Endpoints encargados de la autenticación de usuarios mediante credenciales y generacións de tokens JWT.")
 public class AuthController {
 
     @Autowired

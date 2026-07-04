@@ -63,6 +63,17 @@ public class CategoriaControllerTest {
         lenient().when(categoriaAssembler.toModel(any(Categoria.class))).thenReturn(EntityModel.of(categoria));
     }
 
+    // Test para probar endpoint GET /api/v2/categorias si la lista está vacía
+    @Test
+    public void testGetAllCategoriasEmpty() throws Exception {
+        when(categoriaService.getCategorias()).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/v2/categorias"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").exists());
+    }
+
+    // Test para probar endpoint GET /api/v2/categorias si la no está vacía
     @Test
     public void testGetAllCategorias() throws Exception {
         when(categoriaService.getCategorias()).thenReturn(List.of(categoria));
@@ -70,6 +81,17 @@ public class CategoriaControllerTest {
         mockMvc.perform(get("/api/v2/categorias"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").exists());
+    }
+
+    // Test 3
+    @Test
+    public void testGetCategoriaByIdLinks() throws Exception {
+        when(categoriaService.getCategoriaId(1)).thenReturn(categoria);
+
+        mockMvc.perform(get("/api/v2/categorias/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.idCategoria").value(1))
+                .andExpect(jsonPath("$.nombre").value("Ficción"));
     }
 
     @Test
