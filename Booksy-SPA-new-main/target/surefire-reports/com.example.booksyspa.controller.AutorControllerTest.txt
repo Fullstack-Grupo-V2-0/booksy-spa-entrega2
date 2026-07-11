@@ -1,4 +1,17 @@
 -------------------------------------------------------------------------------
 Test set: com.example.booksyspa.controller.AutorControllerTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.749 s -- in com.example.booksyspa.controller.AutorControllerTest
+Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.386 s <<< FAILURE! -- in com.example.booksyspa.controller.AutorControllerTest
+com.example.booksyspa.controller.AutorControllerTest.testGetAutorById -- Time elapsed: 0.023 s <<< FAILURE!
+java.lang.AssertionError: No value at JSON path "$.idAutor"
+	at org.springframework.test.util.JsonPathExpectationsHelper.evaluateJsonPath(JsonPathExpectationsHelper.java:350)
+	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:148)
+	at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$2(JsonPathResultMatchers.java:111)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at com.example.booksyspa.controller.AutorControllerTest.testGetAutorById(AutorControllerTest.java:84)
+Caused by: java.lang.IllegalArgumentException: json can not be null or empty
+	at com.jayway.jsonpath.internal.Utils.notEmpty(Utils.java:401)
+	at com.jayway.jsonpath.JsonPath.read(JsonPath.java:390)
+	at org.springframework.test.util.JsonPathExpectationsHelper.evaluateJsonPath(JsonPathExpectationsHelper.java:347)
+	... 4 more
+

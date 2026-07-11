@@ -1,36 +1,36 @@
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\assemblers\AutorAssembler.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\assemblers\CategoriaAssembler.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\assemblers\ClienteAssembler.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\assemblers\LibroAssembler.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\assemblers\PedidoAssembler.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\BooksySPAApplication.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\config\SwaggerConfig.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\controller\AuthController.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\controller\AutorController.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\controller\CategoriaController.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\controller\ClienteController.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\controller\LibroController.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\controller\PedidoController.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\dto\LoginRequest.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\exception\ResourceNotFoundException.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\integration\AuthClient.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\model\Autor.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\model\Categoria.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\model\Cliente.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\model\EstadoPedido.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\model\Libro.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\model\Pedido.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\repository\AutorRepository.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\repository\CategoriaRepository.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\repository\ClienteRepository.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\repository\LibroRepository.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\repository\PedidoRepository.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\security\JwtFilter.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\security\JwtUtil.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\security\SecurityConfig.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\service\AutorService.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\service\CategoriaService.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\service\ClienteService.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\service\LibroService.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\service\PedidoService.java
-c:\Users\santi\OneDrive\Imágenes\Escritorio\Booksy\booksy-spa-entrega2\Booksy-SPA-new-main\src\main\java\com\example\booksyspa\util\ControllerAdvice.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/BooksySPAApplication.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/assemblers/AutorAssembler.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/assemblers/CategoriaAssembler.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/assemblers/ClienteAssembler.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/assemblers/LibroAssembler.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/assemblers/PedidoAssembler.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/config/SwaggerConfig.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/controller/AuthController.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/controller/AutorController.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/controller/CategoriaController.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/controller/ClienteController.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/controller/LibroController.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/controller/PedidoController.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/dto/LoginRequest.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/exception/ResourceNotFoundException.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/integration/AuthClient.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/model/Autor.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/model/Categoria.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/model/Cliente.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/model/EstadoPedido.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/model/Libro.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/model/Pedido.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/repository/AutorRepository.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/repository/CategoriaRepository.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/repository/ClienteRepository.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/repository/LibroRepository.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/repository/PedidoRepository.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/security/JwtFilter.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/security/JwtUtil.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/security/SecurityConfig.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/service/AutorService.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/service/CategoriaService.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/service/ClienteService.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/service/LibroService.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/service/PedidoService.java
+/home/vicente/Desktop/Duoc/Semestre 3/Fullstack I/Booksy-spa/booksy-spa-entrega2/Booksy-SPA-new-main/src/main/java/com/example/booksyspa/util/ControllerAdvice.java
