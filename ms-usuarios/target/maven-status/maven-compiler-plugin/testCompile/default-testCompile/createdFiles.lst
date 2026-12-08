@@ -1,3 +1,3 @@
-com/example/msusuarios/service/UsuarioServiceTest.class
-com/example/msusuarios/controller/AuthControllerTest.class
-com/example/msusuarios/controller/UsuarioControllerTest.class
+com\example\msusuarios\service\UsuarioServiceTest.class
+com\example\msusuarios\controller\UsuarioControllerTest.class
+com\example\msusuarios\controller\AuthControllerTest.class

@@ -64,6 +64,7 @@ public class AutorControllerTest {
         autor.setNacionalidad("Colombiana");
 
         lenient().when(autorAssembler.toModel(any(Autor.class))).thenReturn(EntityModel.of(autor));
+        lenient().when(autorAssembler.toModelWithUpdateAndDeleteLinks(any(Autor.class))).thenReturn(EntityModel.of(autor));
     }
 
     @Test

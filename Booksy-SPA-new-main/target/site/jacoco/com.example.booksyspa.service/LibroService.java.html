@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibroService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BooksySPA</a> &gt; <a href="index.source.html" class="el_package">com.example.booksyspa.service</a> &gt; <span class="el_source">LibroService.java</span></div><h1>LibroService.java</h1><pre class="source lang-java linenums">package com.example.booksyspa.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.example.booksyspa.exception.ResourceNotFoundException;
+import com.example.booksyspa.model.Autor;
+import com.example.booksyspa.model.Categoria;
+import com.example.booksyspa.model.Libro;
+import com.example.booksyspa.repository.AutorRepository;
+import com.example.booksyspa.repository.CategoriaRepository;
+import com.example.booksyspa.repository.LibroRepository;
+
+import lombok.extern.slf4j.Slf4j;
+
+<span class="fc" id="L20">@Slf4j</span>
+@Service
+<span class="fc" id="L22">public class LibroService {</span>
+
+    @Autowired
+    private LibroRepository libroRepository;
+
+    @Autowired
+    private CategoriaRepository categoriaRepository;
+
+    @Autowired
+    private AutorRepository autorRepository;
+
+    public List&lt;Libro&gt; getLibros() {
+<span class="fc" id="L34">        log.info(&quot;Consultando todos los libros&quot;);</span>
+<span class="fc" id="L35">        return libroRepository.findAll();</span>
+    }
+
+    @Transactional
+    public Libro saveLibro(Libro libro) {
+
+<span class="fc" id="L41">        log.info(&quot;Intentando guardar libro con ISBN={}&quot;, libro.getIsbn());</span>
+
+        // Validar autor
+<span class="fc" id="L44">        Autor autor = autorRepository.findById(libro.getAutor().getIdAutor())</span>
+<span class="fc" id="L45">                .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L46">                    log.warn(&quot;No se encontró autor con id={}&quot;, libro.getAutor().getIdAutor());</span>
+<span class="nc" id="L47">                    return new ResourceNotFoundException(</span>
+<span class="nc" id="L48">                            &quot;El autor con id &quot; + libro.getAutor().getIdAutor() + &quot; no existe&quot;);</span>
+                });
+
+        // Validar categoría
+<span class="fc" id="L52">        Categoria categoria = categoriaRepository.findById(libro.getCategoria().getIdCategoria())</span>
+<span class="fc" id="L53">                .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L54">                    log.warn(&quot;No se encontró categoría con id={}&quot;, libro.getCategoria().getIdCategoria());</span>
+<span class="nc" id="L55">                    return new ResourceNotFoundException(</span>
+<span class="nc" id="L56">                            &quot;La categoría con id &quot; + libro.getCategoria().getIdCategoria() + &quot; no existe&quot;);</span>
+                });
+
+        // Validar ISBN único
+<span class="fc" id="L60">        libroRepository.findByIsbn(libro.getIsbn()).ifPresent(l -&gt; {</span>
+<span class="fc" id="L61">            log.warn(&quot;Intento de registrar libro con ISBN duplicado={}&quot;, libro.getIsbn());</span>
+<span class="fc" id="L62">            throw new RuntimeException(&quot;El ISBN &quot; + libro.getIsbn() + &quot; ya está registrado.&quot;);</span>
+        });
+
+<span class="fc" id="L65">        libro.setAutor(autor);</span>
+<span class="fc" id="L66">        libro.setCategoria(categoria);</span>
+
+<span class="fc" id="L68">        Libro libroGuardado = libroRepository.save(libro);</span>
+
+<span class="fc" id="L70">        log.info(&quot;Libro guardado correctamente con id={}&quot;, libroGuardado.getIdLibro());</span>
+
+<span class="fc" id="L72">        return libroGuardado;</span>
+    }
+
+    public Libro getLibroId(int id) {
+
+<span class="fc" id="L77">        log.info(&quot;Buscando libro con id={}&quot;, id);</span>
+
+<span class="fc" id="L79">        return libroRepository.findById(id)</span>
+<span class="fc" id="L80">                .orElseThrow(() -&gt; {</span>
+<span class="fc" id="L81">                    log.warn(&quot;No se encontró libro con id={}&quot;, id);</span>
+<span class="fc" id="L82">                    return new ResourceNotFoundException(&quot;El libro con id &quot; + id + &quot; no existe&quot;);</span>
+                });
+    }
+
+    public Libro getLibroPorIsbn(String isbn) {
+
+<span class="fc" id="L88">        log.info(&quot;Buscando libro con ISBN={}&quot;, isbn);</span>
+
+<span class="fc" id="L90">        return libroRepository.findByIsbn(isbn)</span>
+<span class="fc" id="L91">                .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L92">                    log.warn(&quot;No se encontró libro con ISBN={}&quot;, isbn);</span>
+<span class="nc" id="L93">                    return new ResourceNotFoundException(&quot;El libro con ISBN &quot; + isbn + &quot; no existe&quot;);</span>
+                });
+    }
+
+    public List&lt;Libro&gt; getLibrosPorCategoria(int idCategoria) {
+
+<span class="fc" id="L99">        log.info(&quot;Consultando libros de categoría id={}&quot;, idCategoria);</span>
+
+<span class="fc" id="L101">        return libroRepository.findByCategoriaIdCategoria(idCategoria);</span>
+    }
+
+    public List&lt;Libro&gt; getLibrosPorAutor(int idAutor) {
+
+<span class="fc" id="L106">        log.info(&quot;Consultando libros de autor id={}&quot;, idAutor);</span>
+
+<span class="fc" id="L108">        return libroRepository.findByAutorIdAutor(idAutor);</span>
+    }
+
+    @Transactional
+    public Libro updateLibro(int id, Libro libroActualizado) {
+
+<span class="nc" id="L114">        log.info(&quot;Actualizando libro con id={}&quot;, id);</span>
+
+<span class="nc" id="L116">        Libro libroExistente = libroRepository.findById(id)</span>
+<span class="nc" id="L117">                .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L118">                    log.warn(&quot;No se encontró libro con id={} para actualizar&quot;, id);</span>
+<span class="nc" id="L119">                    return new ResourceNotFoundException(&quot;El libro con id &quot; + id + &quot; no existe&quot;);</span>
+                });
+
+<span class="nc" id="L122">        log.debug(&quot;Libro encontrado para actualización: {}&quot;, libroExistente);</span>
+
+        // Validar ISBN
+<span class="nc bnc" id="L125" title="All 2 branches missed.">        if (libroActualizado.getIsbn() != null</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">                &amp;&amp; !libroActualizado.getIsbn().equals(libroExistente.getIsbn())) {</span>
+
+<span class="nc" id="L128">            log.info(&quot;Validando cambio de ISBN para libro id={}&quot;, id);</span>
+
+<span class="nc" id="L130">            libroRepository.findByIsbn(libroActualizado.getIsbn()).ifPresent(l -&gt; {</span>
+<span class="nc" id="L131">                log.warn(&quot;Intento de actualizar libro id={} con ISBN duplicado={}&quot;,</span>
+<span class="nc" id="L132">                        id, libroActualizado.getIsbn());</span>
+
+<span class="nc" id="L134">                throw new RuntimeException(</span>
+<span class="nc" id="L135">                        &quot;El ISBN &quot; + libroActualizado.getIsbn() + &quot; ya está en uso por otro libro.&quot;);</span>
+            });
+
+<span class="nc" id="L138">            libroExistente.setIsbn(libroActualizado.getIsbn());</span>
+        }
+
+        // Validar autor
+<span class="nc bnc" id="L142" title="All 2 branches missed.">        if (libroActualizado.getAutor() != null</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">                &amp;&amp; libroActualizado.getAutor().getIdAutor() != 0) {</span>
+
+<span class="nc" id="L145">            Autor nuevoAutor = autorRepository.findById(libroActualizado.getAutor().getIdAutor())</span>
+<span class="nc" id="L146">                    .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L147">                        log.warn(&quot;No se encontró autor con id={}&quot;,</span>
+<span class="nc" id="L148">                                libroActualizado.getAutor().getIdAutor());</span>
+
+<span class="nc" id="L150">                        return new ResourceNotFoundException(</span>
+                                &quot;El autor con id &quot;
+<span class="nc" id="L152">                                        + libroActualizado.getAutor().getIdAutor()</span>
+                                        + &quot; no existe&quot;);
+                    });
+
+<span class="nc" id="L156">            libroExistente.setAutor(nuevoAutor);</span>
+        }
+
+        // Validar categoría
+<span class="nc bnc" id="L160" title="All 2 branches missed.">        if (libroActualizado.getCategoria() != null</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">                &amp;&amp; libroActualizado.getCategoria().getIdCategoria() != 0) {</span>
+
+<span class="nc" id="L163">            Categoria nuevaCategoria = categoriaRepository.findById(</span>
+<span class="nc" id="L164">                    libroActualizado.getCategoria().getIdCategoria())</span>
+<span class="nc" id="L165">                    .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L166">                        log.warn(&quot;No se encontró categoría con id={}&quot;,</span>
+<span class="nc" id="L167">                                libroActualizado.getCategoria().getIdCategoria());</span>
+
+<span class="nc" id="L169">                        return new ResourceNotFoundException(</span>
+                                &quot;La categoría con id &quot;
+<span class="nc" id="L171">                                        + libroActualizado.getCategoria().getIdCategoria()</span>
+                                        + &quot; no existe&quot;);
+                    });
+
+<span class="nc" id="L175">            libroExistente.setCategoria(nuevaCategoria);</span>
+        }
+
+        // Actualización selectiva
+<span class="nc" id="L179">        Optional.ofNullable(libroActualizado.getTitulo()).ifPresent(libroExistente::setTitulo);</span>
+<span class="nc" id="L180">        Optional.ofNullable(libroActualizado.getDescripcion()).ifPresent(libroExistente::setDescripcion);</span>
+<span class="nc" id="L181">        Optional.ofNullable(libroActualizado.getFechaPublicacion()).ifPresent(libroExistente::setFechaPublicacion);</span>
+<span class="nc" id="L182">        Optional.ofNullable(libroActualizado.getPrecio()).ifPresent(libroExistente::setPrecio);</span>
+
+<span class="nc" id="L184">        log.info(&quot;Persistiendo cambios del libro id={}&quot;, id);</span>
+
+<span class="nc" id="L186">        Libro libroGuardado = libroRepository.save(libroExistente);</span>
+
+<span class="nc" id="L188">        log.info(&quot;Libro id={} actualizado correctamente&quot;, id);</span>
+
+<span class="nc" id="L190">        return libroGuardado;</span>
+    }
+
+    @Transactional
+    public void deleteLibro(int id) {
+
+<span class="fc" id="L196">        log.info(&quot;Eliminando libro con id={}&quot;, id);</span>
+
+<span class="fc" id="L198">        libroRepository.findById(id)</span>
+<span class="fc" id="L199">                .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L200">                    log.warn(&quot;No se encontró libro con id={}&quot;, id);</span>
+<span class="nc" id="L201">                    return new ResourceNotFoundException(&quot;El libro con id &quot; + id + &quot; no existe&quot;);</span>
+                });
+
+<span class="fc" id="L204">        log.debug(&quot;Libro id={} encontrado, procediendo a eliminar&quot;, id);</span>
+
+<span class="fc" id="L206">        libroRepository.deleteById(id);</span>
+
+<span class="fc" id="L208">        log.info(&quot;Libro id={} eliminado correctamente&quot;, id);</span>
+<span class="fc" id="L209">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

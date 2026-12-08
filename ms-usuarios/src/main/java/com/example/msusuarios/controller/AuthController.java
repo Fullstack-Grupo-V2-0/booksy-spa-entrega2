@@ -2,11 +2,17 @@ package com.example.msusuarios.controller;
 
 
 import com.example.msusuarios.dto.LoginRequest;
+import com.example.msusuarios.dto.RecuperarPasswordRequest;
+import com.example.msusuarios.dto.RegistroRequest;
+import com.example.msusuarios.exception.ResourceNotFoundException;
 import com.example.msusuarios.model.Usuario;
 import com.example.msusuarios.repository.UsuarioRepository;
 import com.example.msusuarios.security.JwtUtil;
+import com.example.msusuarios.service.UsuarioService;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,6 +56,10 @@ public class AuthController {
 
     @Autowired
     private JwtUtil jwtUtil;
+
+
+    @Autowired
+    private UsuarioService usuarioService;
 
 
 
@@ -124,8 +134,83 @@ public class AuthController {
         return ResponseEntity.ok(Map.of(
                 "token", token,
                 "tipo", "Bearer",
+                "nombre", u.getNombre(),
                 "email", u.getEmail(),
                 "rol", u.getRol()
         ));
+    }
+
+
+    @Operation(
+        summary = "Registrar usuario",
+        description = "Crea un nuevo usuario con rol CLIENTE. Endpoint público, no requiere token."
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "201", description = "Usuario creado correctamente."),
+        @ApiResponse(responseCode = "400", description = "Datos inválidos o las contraseñas no coinciden.", content = @Content),
+        @ApiResponse(responseCode = "409", description = "Ya existe un usuario con ese email.", content = @Content)
+    })
+    @PostMapping("/registro")
+    public ResponseEntity<?> registro(@Valid @RequestBody RegistroRequest request) {
+
+        log.info("POST /api/v1/auth/registro - email={}", request.getEmail());
+
+        if (!request.getPassword().equals(request.getConfirmarPassword())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("mensaje", "Las contraseñas no coinciden"));
+        }
+
+        Usuario nuevo = new Usuario();
+        nuevo.setNombre(request.getNombre());
+        nuevo.setEmail(request.getEmail());
+        nuevo.setPassword(request.getPassword());
+        nuevo.setRol("CLIENTE");
+        nuevo.setActivo(1);
+
+        Usuario creado;
+        try {
+            creado = usuarioService.saveUsuario(nuevo);
+        } catch (RuntimeException e) {
+            log.warn("Registro fallido para email={}: {}", request.getEmail(), e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("mensaje", "Ya existe un usuario con ese email"));
+        }
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                "idUsuario", creado.getIdUsuario(),
+                "nombre", creado.getNombre(),
+                "email", creado.getEmail(),
+                "rol", creado.getRol()
+        ));
+    }
+
+
+    @Operation(
+        summary = "Recuperar contraseña",
+        description = "Reemplaza la contraseña del usuario con el email indicado. Endpoint público, no requiere token."
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Contraseña actualizada."),
+        @ApiResponse(responseCode = "400", description = "Datos inválidos o las contraseñas no coinciden.", content = @Content),
+        @ApiResponse(responseCode = "404", description = "No existe un usuario con ese email.", content = @Content)
+    })
+    @PostMapping("/recuperar-password")
+    public ResponseEntity<?> recuperarPassword(@Valid @RequestBody RecuperarPasswordRequest request) {
+
+        log.info("POST /api/v1/auth/recuperar-password - email={}", request.getEmail());
+
+        if (!request.getPassword().equals(request.getConfirmarPassword())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("mensaje", "Las contraseñas no coinciden"));
+        }
+
+        try {
+            usuarioService.cambiarPassword(request.getEmail(), request.getPassword());
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("mensaje", "No existe un usuario con ese email"));
+        }
+
+        return ResponseEntity.ok(Map.of("mensaje", "Contraseña actualizada correctamente"));
     }
 }

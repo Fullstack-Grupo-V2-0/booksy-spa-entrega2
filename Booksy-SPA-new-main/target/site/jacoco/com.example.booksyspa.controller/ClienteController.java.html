@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BooksySPA</a> &gt; <a href="index.source.html" class="el_package">com.example.booksyspa.controller</a> &gt; <span class="el_source">ClienteController.java</span></div><h1>ClienteController.java</h1><pre class="source lang-java linenums">package com.example.booksyspa.controller;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.booksyspa.assemblers.ClienteAssembler;
+import com.example.booksyspa.model.Categoria;
+import com.example.booksyspa.model.Cliente;
+import com.example.booksyspa.service.ClienteService;
+
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+
+@Tag(name = &quot;Clientes&quot;, description = &quot;Gestión de clientes&quot;)
+<span class="fc" id="L37">@Slf4j</span>
+@RestController
+@RequestMapping(&quot;/api/v2/clientes&quot;)
+@CrossOrigin(&quot;*&quot;)
+public class ClienteController {
+
+    private final ClienteService clienteService;
+    private final ClienteAssembler clienteAssembler;
+
+<span class="fc" id="L46">    public ClienteController(ClienteService clienteService, ClienteAssembler clienteAssembler) {</span>
+<span class="fc" id="L47">        this.clienteService = clienteService;</span>
+<span class="fc" id="L48">        this.clienteAssembler = clienteAssembler;</span>
+<span class="fc" id="L49">    }</span>
+
+    @Operation(
+        summary = &quot;Obtener todos los clientes&quot;,
+        description = &quot;Retorna la lista completa de clientes registrados en el sistema&quot;
+    )
+    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Lista de clientes obtenida exitosamente&quot;)
+    @GetMapping
+    public CollectionModel&lt;EntityModel&lt;Cliente&gt;&gt; getAllClientes() {
+<span class="fc" id="L58">        log.info(&quot;GET /api/v2/clientes&quot;);</span>
+<span class="fc" id="L59">        List&lt;EntityModel&lt;Cliente&gt;&gt; clientes = clienteService.getClientes().stream()</span>
+<span class="fc" id="L60">                .map(clienteAssembler::toModel)</span>
+<span class="fc" id="L61">                .collect(Collectors.toList());</span>
+<span class="fc" id="L62">        return CollectionModel.of(clientes);</span>
+    }
+
+    @Operation(
+        summary = &quot;Obtener cliente por ID&quot;,
+        description = &quot;Retorna un cliente específico según su ID. Incluye links HATEOAS a sus pedidos.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Cliente encontrado exitosamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Cliente no encontrado&quot;, content = @Content)
+    })
+    @GetMapping(value = &quot;/{id}&quot;)
+    public EntityModel&lt;Cliente&gt; getClienteById(@PathVariable int id) {
+<span class="fc" id="L75">        log.info(&quot;GET /api/v2/clientes/{}&quot;, id);</span>
+<span class="fc" id="L76">        return clienteAssembler.toModelWithUpdateAndDeleteLinks(clienteService.getClienteId(id));</span>
+    }
+
+    @Operation(
+        summary = &quot;Obtener cliente por RUT&quot;,
+        description = &quot;Retorna un cliente específico según su RUT. Incluye links HATEOAS a sus pedidos.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Cliente encontrado exitosamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Cliente no encontrado&quot;, content = @Content)
+    })
+    @GetMapping(value = &quot;/rut/{rut}&quot;)
+    public EntityModel&lt;Cliente&gt; getClienteByRut(@PathVariable String rut) {
+<span class="fc" id="L89">        log.info(&quot;GET /api/v2/clientes/rut/{}&quot;, rut);</span>
+<span class="fc" id="L90">        return clienteAssembler.toModel(clienteService.getClientePorRut(rut));</span>
+    }
+
+    @Operation(
+        summary = &quot;Crear nuevo cliente&quot;,
+        description = &quot;Registra un nuevo cliente en el sistema. El nombre y apellido son obligatorios.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Cliente creado exitosamente&quot;),
+        @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Datos inválidos o campos obligatorios vacíos&quot;, content = @Content)
+    })
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+        description = &quot;Datos de la categoría a registrar&quot;,
+        required = true,
+        content = @Content(
+            schema = @Schema(implementation = Categoria.class),
+            examples = @ExampleObject(
+                name = &quot;Ejemplo de categoría&quot;,
+                value = &quot;&quot;&quot;
+                {
+                &quot;idCliente&quot;: 1,
+                &quot;rut&quot;: &quot;18932345-6&quot;,
+                &quot;nombre&quot;: &quot;Juan&quot;,
+                &quot;apellido&quot;: &quot;Pérez&quot;,
+                &quot;email&quot;: &quot;j.perez@example.com&quot;,
+                &quot;telefono&quot;: &quot;+56912345678&quot;
+                }
+                &quot;&quot;&quot;
+            )
+        )
+    )
+    @PostMapping
+    public ResponseEntity&lt;EntityModel&lt;Cliente&gt;&gt; createCliente(@Valid @RequestBody Cliente cliente) {
+<span class="fc" id="L123">        log.info(&quot;POST /api/v2/clientes&quot;);</span>
+<span class="fc" id="L124">        return new ResponseEntity&lt;&gt;(clienteAssembler.toModel(clienteService.saveCliente(cliente)), HttpStatus.CREATED);</span>
+    }
+
+    @Operation(
+        summary = &quot;Actualizar cliente&quot;,
+        description = &quot;Actualiza los datos de un cliente existente según su ID. El nombre y apellido son obligatorios.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Cliente actualizado exitosamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Cliente no encontrado&quot;, content = @Content),
+        @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Datos inválidos&quot;, content = @Content)
+    })
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;EntityModel&lt;Cliente&gt;&gt; updateCliente(@PathVariable int id, @Valid @RequestBody Cliente cliente) {
+<span class="fc" id="L138">        log.info(&quot;PUT /api/v2/clientes/{}&quot;, id);</span>
+<span class="fc" id="L139">        return ResponseEntity.ok(clienteAssembler.toModel(clienteService.updateCliente(id, cliente)));</span>
+    }
+
+    @Operation(
+        summary = &quot;Eliminar cliente&quot;,
+        description = &quot;Elimina un cliente existente según su ID. No se puede eliminar si tiene pedidos asociados.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Cliente eliminado exitosamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Cliente no encontrado&quot;, content = @Content),
+        @ApiResponse(responseCode = &quot;400&quot;, description = &quot;No se puede eliminar el cliente debido a pedidos asociados&quot;, content = @Content)
+    })
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteCliente(@PathVariable int id) {
+<span class="fc" id="L153">        log.info(&quot;DELETE /api/v2/clientes/{}&quot;, id);</span>
+<span class="fc" id="L154">        clienteService.deleteCliente(id);</span>
+<span class="fc" id="L155">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

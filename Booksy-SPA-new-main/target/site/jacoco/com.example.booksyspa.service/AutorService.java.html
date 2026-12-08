@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AutorService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BooksySPA</a> &gt; <a href="index.source.html" class="el_package">com.example.booksyspa.service</a> &gt; <span class="el_source">AutorService.java</span></div><h1>AutorService.java</h1><pre class="source lang-java linenums">package com.example.booksyspa.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.example.booksyspa.exception.ResourceNotFoundException;
+import com.example.booksyspa.model.Autor;
+import com.example.booksyspa.repository.AutorRepository;
+
+import lombok.extern.slf4j.Slf4j;
+
+<span class="fc" id="L16">@Slf4j</span>
+@Service
+<span class="fc" id="L18">public class AutorService {</span>
+
+    @Autowired
+    private AutorRepository autorRepository;
+
+    public List&lt;Autor&gt; obtenerAutores() {
+<span class="fc" id="L24">        log.info(&quot;Consultando todos los autores&quot;);</span>
+<span class="fc" id="L25">        return autorRepository.findAll();</span>
+    }
+
+    public Autor buscarAutorPorId(int id) {
+
+<span class="fc" id="L30">        log.info(&quot;Buscando autor con id={}&quot;, id);</span>
+
+<span class="fc" id="L32">        return autorRepository.findById(id)</span>
+<span class="fc" id="L33">                .orElseThrow(() -&gt; {</span>
+<span class="fc" id="L34">                    log.warn(&quot;No se encontró autor con id={}&quot;, id);</span>
+<span class="fc" id="L35">                    return new ResourceNotFoundException(&quot;El autor con id &quot; + id + &quot; no existe&quot;);</span>
+                });
+    }
+
+    public Autor buscarAutorPorNombre(String nombre) {
+
+<span class="fc" id="L41">        log.info(&quot;Buscando autor con nombre={}&quot;, nombre);</span>
+
+<span class="fc" id="L43">        Autor autor = autorRepository.findByNombre(nombre).orElse(null);</span>
+
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (autor == null) {</span>
+<span class="fc" id="L46">            log.warn(&quot;No se encontró autor con nombre={}&quot;, nombre);</span>
+        }
+
+<span class="fc" id="L49">        return autor;</span>
+    }
+
+    public Autor guardar(Autor autor) {
+
+<span class="fc" id="L54">        log.info(&quot;Guardando autor nombre={} apellido={}&quot;,</span>
+<span class="fc" id="L55">                autor.getNombre(),</span>
+<span class="fc" id="L56">                autor.getApellido());</span>
+
+<span class="fc" id="L58">        Autor autorGuardado = autorRepository.save(autor);</span>
+
+<span class="fc" id="L60">        log.info(&quot;Autor guardado correctamente con id={}&quot;,</span>
+<span class="fc" id="L61">                autorGuardado.getIdAutor());</span>
+
+<span class="fc" id="L63">        return autorGuardado;</span>
+    }
+
+    @Transactional
+    public Autor actualizar(int id, Autor autorActualizado) {
+
+<span class="fc" id="L69">        log.info(&quot;Actualizando autor con id={}&quot;, id);</span>
+
+<span class="fc" id="L71">        Autor autorExistente = autorRepository.findById(id)</span>
+<span class="fc" id="L72">                .orElseThrow(() -&gt; {</span>
+<span class="nc" id="L73">                    log.warn(&quot;No se encontró autor con id={} para actualizar&quot;, id);</span>
+<span class="nc" id="L74">                    return new ResourceNotFoundException(&quot;El autor con id &quot; + id + &quot; no existe&quot;);</span>
+                });
+
+<span class="fc" id="L77">        log.debug(&quot;Autor encontrado para actualización: {}&quot;, autorExistente);</span>
+
+<span class="fc" id="L79">        Optional.ofNullable(autorActualizado.getNombre())</span>
+<span class="fc" id="L80">                .ifPresent(autorExistente::setNombre);</span>
+
+<span class="fc" id="L82">        Optional.ofNullable(autorActualizado.getApellido())</span>
+<span class="fc" id="L83">                .ifPresent(autorExistente::setApellido);</span>
+
+<span class="fc" id="L85">        Optional.ofNullable(autorActualizado.getFechaNacimiento())</span>
+<span class="fc" id="L86">                .ifPresent(autorExistente::setFechaNacimiento);</span>
+
+<span class="fc" id="L88">        Optional.ofNullable(autorActualizado.getNacionalidad())</span>
+<span class="fc" id="L89">                .ifPresent(autorExistente::setNacionalidad);</span>
+
+<span class="fc" id="L91">        Optional.ofNullable(autorActualizado.getPremios())</span>
+<span class="fc" id="L92">                .ifPresent(autorExistente::setPremios);</span>
+
+<span class="fc" id="L94">        log.info(&quot;Persistiendo cambios del autor id={}&quot;, id);</span>
+
+<span class="fc" id="L96">        Autor autorGuardado = autorRepository.save(autorExistente);</span>
+
+<span class="fc" id="L98">        log.info(&quot;Autor id={} actualizado correctamente&quot;, id);</span>
+
+<span class="fc" id="L100">        return autorGuardado;</span>
+    }
+
+    @Transactional
+    public void eliminar(int id) {
+
+<span class="fc" id="L106">        log.info(&quot;Eliminando autor con id={}&quot;, id);</span>
+
+<span class="fc" id="L108">        autorRepository.findById(id)</span>
+<span class="fc" id="L109">                .orElseThrow(() -&gt; {</span>
+<span class="fc" id="L110">                    log.warn(&quot;No se encontró autor con id={}&quot;, id);</span>
+<span class="fc" id="L111">                    return new ResourceNotFoundException(&quot;El autor con id &quot; + id + &quot; no existe&quot;);</span>
+                });
+
+<span class="fc" id="L114">        log.debug(&quot;Autor id={} encontrado, procediendo a eliminar&quot;, id);</span>
+
+<span class="fc" id="L116">        autorRepository.deleteById(id);</span>
+
+<span class="fc" id="L118">        log.info(&quot;Autor id={} eliminado correctamente&quot;, id);</span>
+<span class="fc" id="L119">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

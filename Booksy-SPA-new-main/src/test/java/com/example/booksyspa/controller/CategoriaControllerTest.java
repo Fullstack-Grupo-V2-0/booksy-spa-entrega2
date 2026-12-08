@@ -61,6 +61,7 @@ public class CategoriaControllerTest {
         categoria.setDescripcion("Novelas de ficción literaria");
 
         lenient().when(categoriaAssembler.toModel(any(Categoria.class))).thenReturn(EntityModel.of(categoria));
+        lenient().when(categoriaAssembler.toModelWithUpdateAndDeleteLinks(any(Categoria.class))).thenReturn(EntityModel.of(categoria));
     }
 
     // Test para probar endpoint GET /api/v2/categorias si la lista está vacía

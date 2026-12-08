@@ -64,6 +64,7 @@ public class ClienteControllerTest {
         cliente.setTelefono("912345678");
 
         lenient().when(clienteAssembler.toModel(any(Cliente.class))).thenReturn(EntityModel.of(cliente));
+        lenient().when(clienteAssembler.toModelWithUpdateAndDeleteLinks(any(Cliente.class))).thenReturn(EntityModel.of(cliente));
     }
 
     @Test

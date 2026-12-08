@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuarioController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-usuarios</a> &gt; <a href="index.source.html" class="el_package">com.example.msusuarios.controller</a> &gt; <span class="el_source">UsuarioController.java</span></div><h1>UsuarioController.java</h1><pre class="source lang-java linenums">package com.example.msusuarios.controller;
+
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+
+import com.example.msusuarios.assemblers.UsuarioAssemblers;
+import com.example.msusuarios.model.Usuario;
+import com.example.msusuarios.service.UsuarioService;
+
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+
+
+<span class="fc" id="L35">@Slf4j</span>
+@RestController
+@RequestMapping(&quot;/api/v1/usuarios&quot;)
+@CrossOrigin(&quot;*&quot;)
+
+
+@Tag(
+    name = &quot;Usuarios&quot;,
+    description = &quot;Endpoints para la gestión de usuarios del sistema (CRUD y búsquedas).&quot;
+)
+public class UsuarioController {
+
+
+    private final UsuarioService usuarioService;
+    private final UsuarioAssemblers assemblers;
+
+
+<span class="fc" id="L52">    public UsuarioController(UsuarioService usuarioService, UsuarioAssemblers assemblers) {</span>
+<span class="fc" id="L53">        this.usuarioService = usuarioService;</span>
+<span class="fc" id="L54">        this.assemblers = assemblers;</span>
+<span class="fc" id="L55">    }</span>
+
+
+   
+    @Operation(
+        summary = &quot;Obtener todos los usuarios&quot;,
+        description = &quot;Retorna la lista completa de usuarios registrados en el sistema.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Usuarios obtenidos correctamente&quot;),
+        @ApiResponse(responseCode = &quot;500&quot;, description = &quot;Error interno del servidor&quot;, content = @Content)
+    })
+
+
+    //NUEVO//
+    @GetMapping
+        public CollectionModel&lt;EntityModel&lt;Usuario&gt;&gt; getAllUsuarios() {
+<span class="fc" id="L72">        log.info(&quot;GET /api/v1/usuarios&quot;);</span>
+
+
+<span class="fc" id="L75">        List&lt;EntityModel&lt;Usuario&gt;&gt; usuarios = usuarioService.getUsuarios().stream()</span>
+<span class="fc" id="L76">            .map(assemblers::toModel) //  </span>
+<span class="fc" id="L77">            .collect(Collectors.toList());</span>
+
+
+<span class="fc" id="L80">        return CollectionModel.of(</span>
+            usuarios,
+<span class="fc" id="L82">            linkTo(methodOn(UsuarioController.class).getAllUsuarios()).withSelfRel()</span>
+        );
+        }
+    // NUEVO //
+
+
+
+
+    @Operation(
+        summary = &quot;Obtener usuario por ID&quot;,
+        description = &quot;Retorna la información de un usuario específico utilizando su identificador.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Usuario encontrado correctamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Usuario no encontrado&quot;, content = @Content)
+    })
+    @GetMapping(&quot;/{id}&quot;)
+    public EntityModel&lt;Usuario&gt; getUsuarioById(@PathVariable int id) {
+<span class="fc" id="L100">        log.info(&quot;GET /api/v1/usuarios/{}&quot;, id);</span>
+<span class="fc" id="L101">        return assemblers.toModel(usuarioService.getUsuarioById(id));</span>
+    }
+
+
+   
+    @Operation(
+        summary = &quot;Buscar usuario por email&quot;,
+        description = &quot;Obtiene la información de un usuario a partir de su correo electrónico.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Usuario encontrado correctamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Usuario no encontrado&quot;, content = @Content)
+    })
+    @GetMapping(&quot;/email/{email}&quot;)
+    public EntityModel&lt;Usuario&gt; getUsuarioByEmail(@PathVariable String email) {
+<span class="fc" id="L116">        log.info(&quot;GET /api/v1/usuarios/email/{}&quot;, email);</span>
+<span class="fc" id="L117">        return assemblers.toModel(usuarioService.getUsuarioByEmail(email));</span>
+    }
+
+
+   
+    @Operation(
+        summary = &quot;Registrar usuario&quot;,
+        description = &quot;Crea un nuevo usuario en el sistema con la información proporcionada.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Usuario creado correctamente&quot;),
+        @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Datos inválidos&quot;, content = @Content)
+    })
+    @PostMapping
+    public ResponseEntity&lt;EntityModel&lt;Usuario&gt;&gt; createUsuario(@Valid @RequestBody Usuario usuario) {
+<span class="fc" id="L132">        log.info(&quot;POST /api/v1/usuarios - email={}&quot;, usuario.getEmail());</span>
+
+
+<span class="fc" id="L135">        return new ResponseEntity&lt;&gt;(</span>
+<span class="fc" id="L136">                assemblers.toModel(usuarioService.saveUsuario(usuario)),</span>
+                HttpStatus.CREATED
+        );
+    }
+
+
+   
+    @Operation(
+        summary = &quot;Actualizar usuario&quot;,
+        description = &quot;Modifica la información de un usuario existente según su ID.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Usuario actualizado correctamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Usuario no encontrado&quot;, content = @Content)
+    })
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;EntityModel&lt;Usuario&gt;&gt; updateUsuario(
+            @PathVariable int id,
+            @Valid @RequestBody Usuario usuario) {
+
+
+<span class="fc" id="L157">        log.info(&quot;PUT /api/v1/usuarios/{}&quot;, id);</span>
+
+
+<span class="fc" id="L160">        return ResponseEntity.ok(</span>
+<span class="fc" id="L161">                assemblers.toModel(usuarioService.updateUsuario(id, usuario))</span>
+        );
+    }
+
+
+   
+    @Operation(
+        summary = &quot;Eliminar usuario&quot;,
+        description = &quot;Elimina un usuario del sistema utilizando su identificador.&quot;
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Usuario eliminado correctamente&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Usuario no encontrado&quot;, content = @Content)
+    })
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteUsuario(@PathVariable int id) {
+<span class="fc" id="L177">        log.info(&quot;DELETE /api/v1/usuarios/{}&quot;, id);</span>
+
+
+<span class="fc" id="L180">        usuarioService.deleteUsuario(id);</span>
+
+
+<span class="fc" id="L183">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -64,6 +64,16 @@ public class UsuarioService {
     }
 
     @Transactional
+    public void cambiarPassword(String email, String nuevaPassword) {
+        log.info("Cambiando contraseña para email={}", email);
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe un usuario con el email " + email));
+        usuario.setPassword(nuevaPassword);
+        usuarioRepository.save(usuario);
+        log.info("Contraseña actualizada para email={}", email);
+    }
+
+    @Transactional
     public void deleteUsuario(int id) {
         log.info("Eliminando usuario con id={}", id);
         usuarioRepository.findById(id)
