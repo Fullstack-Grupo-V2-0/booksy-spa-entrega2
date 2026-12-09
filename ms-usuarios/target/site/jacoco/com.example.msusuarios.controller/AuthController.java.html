@@ -132,8 +132,8 @@ import io.swagger.v3.oas.annotations.media.Content;
 
        
 <span class="fc" id="L134">        return ResponseEntity.ok(Map.of(</span>
-                &quot;token&quot;, token,
-                &quot;tipo&quot;, &quot;Bearer&quot;,
+<span class="fc" id="L135">                &quot;token&quot;, token,</span>
+<span class="fc" id="L136">                &quot;tipo&quot;, &quot;Bearer&quot;,</span>
 <span class="fc" id="L137">                &quot;nombre&quot;, u.getNombre(),</span>
 <span class="fc" id="L138">                &quot;email&quot;, u.getEmail(),</span>
 <span class="fc" id="L139">                &quot;rol&quot;, u.getRol()</span>
@@ -174,7 +174,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 <span class="fc" id="L174">            log.warn(&quot;Registro fallido para email={}: {}&quot;, request.getEmail(), e.getMessage());</span>
 <span class="fc" id="L175">            return ResponseEntity.status(HttpStatus.CONFLICT)</span>
 <span class="fc" id="L176">                    .body(Map.of(&quot;mensaje&quot;, &quot;Ya existe un usuario con ese email&quot;));</span>
-<span class="fc" id="L177">        }</span>
+        }
 
 <span class="fc" id="L179">        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(</span>
 <span class="fc" id="L180">                &quot;idUsuario&quot;, creado.getIdUsuario(),</span>
@@ -209,7 +209,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 <span class="fc" id="L209">        } catch (ResourceNotFoundException e) {</span>
 <span class="fc" id="L210">            return ResponseEntity.status(HttpStatus.NOT_FOUND)</span>
 <span class="fc" id="L211">                    .body(Map.of(&quot;mensaje&quot;, &quot;No existe un usuario con ese email&quot;));</span>
-<span class="fc" id="L212">        }</span>
+        }
 
 <span class="fc" id="L214">        return ResponseEntity.ok(Map.of(&quot;mensaje&quot;, &quot;Contraseña actualizada correctamente&quot;));</span>
     }

@@ -78,7 +78,7 @@ public class UsuarioController {
 
 
 <span class="fc" id="L80">        return CollectionModel.of(</span>
-            usuarios,
+<span class="fc" id="L81">            usuarios,</span>
 <span class="fc" id="L82">            linkTo(methodOn(UsuarioController.class).getAllUsuarios()).withSelfRel()</span>
         );
         }
@@ -134,7 +134,7 @@ public class UsuarioController {
 
 <span class="fc" id="L135">        return new ResponseEntity&lt;&gt;(</span>
 <span class="fc" id="L136">                assemblers.toModel(usuarioService.saveUsuario(usuario)),</span>
-                HttpStatus.CREATED
+<span class="fc" id="L137">                HttpStatus.CREATED</span>
         );
     }
 

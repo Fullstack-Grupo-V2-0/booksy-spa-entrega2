@@ -82,10 +82,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
         Object cuerpo;
         try {
 <span class="fc" id="L84">            cuerpo = JSON.readValue(texto, Map.class);</span>
-<span class="nc" id="L85">        } catch (RuntimeException noEsJson) {</span>
+<span class="pc" id="L85">        } catch (RuntimeException noEsJson) {</span>
             // ms-usuarios a veces responde texto plano (ej. su ControllerAdvice de RuntimeException)
 <span class="nc bnc" id="L87" title="All 2 branches missed.">            cuerpo = Map.of(&quot;mensaje&quot;, texto.isBlank() ? &quot;Error en el servicio de usuarios&quot; : texto);</span>
-<span class="fc" id="L88">        }</span>
+        }
 <span class="fc" id="L89">        return ResponseEntity.status(e.getStatusCode()).body(cuerpo);</span>
     }
 }

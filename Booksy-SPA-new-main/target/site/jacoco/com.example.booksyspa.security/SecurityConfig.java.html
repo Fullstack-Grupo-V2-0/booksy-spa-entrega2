@@ -24,9 +24,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 <span class="fc" id="L24">                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
 <span class="fc" id="L25">                .authorizeHttpRequests(auth -&gt; auth</span>
 <span class="fc" id="L26">                        .requestMatchers(&quot;/api/v2/auth/**&quot;,</span>
-                                        &quot;/swagger-ui/**&quot;,
-                                        &quot;/swagger-ui.html&quot;,
-                                        &quot;/v3/api-docs/**&quot;
+<span class="fc" id="L27">                                        &quot;/swagger-ui/**&quot;,</span>
+<span class="fc" id="L28">                                        &quot;/swagger-ui.html&quot;,</span>
+<span class="fc" id="L29">                                        &quot;/v3/api-docs/**&quot;</span>
 <span class="fc" id="L30">                        ).permitAll()</span>
 <span class="fc" id="L31">                        .anyRequest().authenticated())</span>
 <span class="fc" id="L32">                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)</span>
