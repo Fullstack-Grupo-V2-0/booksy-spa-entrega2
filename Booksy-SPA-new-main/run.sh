@@ -1,1 +1,4 @@
-./mvnw package -DskipTests && java -jar target/booksyspa-0.0.1-SNAPSHOT.jar
+#!/usr/bin/env sh
+set -eu
+cd "$(dirname "$0")"
+exec ./mvnw spring-boot:run

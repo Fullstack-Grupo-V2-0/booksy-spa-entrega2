@@ -25,4 +25,7 @@ public class RecuperarPasswordRequest {
 
     @NotBlank(message = "Debe confirmar la contraseña")
     private String confirmarPassword;
+
+    @NotBlank
+    private String passwordActual;
 }

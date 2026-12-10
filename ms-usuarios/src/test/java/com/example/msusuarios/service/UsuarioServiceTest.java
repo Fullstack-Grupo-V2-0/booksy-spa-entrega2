@@ -38,6 +38,19 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    public void cambiarPasswordRequiereLaClaveActual() {
+        var encoder = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
+        usuario.setPassword(encoder.encode("Original#2026"));
+        when(usuarioRepository.findByEmail(usuario.getEmail())).thenReturn(Optional.of(usuario));
+        assertThrows(org.springframework.security.authentication.BadCredentialsException.class,
+                () -> usuarioService.cambiarPassword(usuario.getEmail(), "incorrecta", "Nueva#2026"));
+        verify(usuarioRepository, never()).save(any());
+        usuarioService.cambiarPassword(usuario.getEmail(), "Original#2026", "Nueva#2026");
+        assertTrue(encoder.matches("Nueva#2026", usuario.getPassword()));
+        verify(usuarioRepository).save(usuario);
+    }
+
+    @Test
     public void testGetUsuarios() {
         // Define el comportamiento del mock: retorna lista con un usuario
         when(usuarioRepository.findAll()).thenReturn(List.of(usuario));

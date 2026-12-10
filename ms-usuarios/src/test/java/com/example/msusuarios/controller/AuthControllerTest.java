@@ -53,7 +53,7 @@ public class AuthControllerTest {
         usuario.setIdUsuario(1);
         usuario.setNombre("Admin Test");
         usuario.setEmail("admin@test.cl");
-        usuario.setPassword("1234");
+        usuario.setPassword(new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("1234"));
         usuario.setRol("ADMIN");
         usuario.setActivo(1);
     }
@@ -182,7 +182,7 @@ public class AuthControllerTest {
                         .content(requestBody))
                 .andExpect(status().isBadRequest());
 
-        verify(usuarioService, never()).cambiarPassword(any(), any());
+        verify(usuarioService, never()).cambiarPassword(any(), any(), any());
     }
 
     @Test
@@ -204,7 +204,7 @@ public class AuthControllerTest {
     @Test
     public void testRecuperarPassword_exitoso() throws Exception {
         String requestBody = objectMapper.writeValueAsString(Map.of(
-                "email", "admin@test.cl", "password", "Nueva#2024", "confirmarPassword", "Nueva#2024"));
+                "email", "admin@test.cl", "passwordActual", "1234", "password", "Nueva#2024", "confirmarPassword", "Nueva#2024"));
 
         mockMvc.perform(post("/api/v1/auth/recuperar-password")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -212,28 +212,28 @@ public class AuthControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mensaje").value("Contraseña actualizada correctamente"));
 
-        verify(usuarioService).cambiarPassword("admin@test.cl", "Nueva#2024");
+        verify(usuarioService).cambiarPassword("admin@test.cl", "1234", "Nueva#2024");
     }
 
     @Test
     public void testRecuperarPassword_emailNoExiste() throws Exception {
         doThrow(new ResourceNotFoundException("no existe"))
-                .when(usuarioService).cambiarPassword("noexiste@test.cl", "Nueva#2024");
+                .when(usuarioService).cambiarPassword("noexiste@test.cl", "1234", "Nueva#2024");
 
         String requestBody = objectMapper.writeValueAsString(Map.of(
-                "email", "noexiste@test.cl", "password", "Nueva#2024", "confirmarPassword", "Nueva#2024"));
+                "email", "noexiste@test.cl", "passwordActual", "1234", "password", "Nueva#2024", "confirmarPassword", "Nueva#2024"));
 
         mockMvc.perform(post("/api/v1/auth/recuperar-password")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.mensaje").value("No existe un usuario con ese email"));
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.mensaje").value("Credenciales inválidas"));
     }
 
     @Test
     public void testRecuperarPassword_contrasenasNoCoinciden() throws Exception {
         String requestBody = objectMapper.writeValueAsString(Map.of(
-                "email", "admin@test.cl", "password", "Nueva#2024", "confirmarPassword", "Otra#2024"));
+                "email", "admin@test.cl", "passwordActual", "1234", "password", "Nueva#2024", "confirmarPassword", "Otra#2024"));
 
         mockMvc.perform(post("/api/v1/auth/recuperar-password")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -241,6 +241,6 @@ public class AuthControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje").value("Las contraseñas no coinciden"));
 
-        verify(usuarioService, never()).cambiarPassword(any(), any());
+        verify(usuarioService, never()).cambiarPassword(any(), any(), any());
     }
 }

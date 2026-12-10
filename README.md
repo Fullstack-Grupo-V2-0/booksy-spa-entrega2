@@ -1,3 +1,23 @@
+# Booksy · Servicios Spring Boot
+
+Requiere Java 21. Desde la carpeta que contiene los dos servicios, crea la clave compartida una sola vez si es una instalación nueva:
+
+```bash
+(umask 077; set -C; printf 'BOOKSY_JWT_SECRET=' > .booksy-local.properties && openssl rand -hex 48 >> .booksy-local.properties)
+```
+
+El archivo queda fuera de Git y de los ZIP. En un servidor también puedes definir la variable de entorno `BOOKSY_JWT_SECRET` con el mismo valor para los dos procesos. Para arrancar, abre dos terminales:
+
+```bash
+sh ms-usuarios/run.sh
+```
+
+```bash
+sh Booksy-SPA-new-main/run.sh
+```
+
+Flyway prepara SQLite al iniciar cada servicio. Las cuentas de la migración V2 son de demostración local. La migración V3 de usuarios protege sus claves con BCrypt. La sesión se obtiene en el puerto 8081 y el catálogo público se consulta en `/api/v2/libros`.
+
 BOOKSY SPA   
 
 Son dos Apps:

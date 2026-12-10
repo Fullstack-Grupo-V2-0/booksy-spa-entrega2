@@ -8,6 +8,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.http.HttpMethod;
 
 @Configuration
 @EnableWebSecurity
@@ -23,6 +24,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/api/v2/libros").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v2/libros").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v2/libros/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v2/libros/*").hasRole("ADMIN")
                         .requestMatchers("/api/v2/auth/**",
                                         "/swagger-ui/**",
                                         "/swagger-ui.html",

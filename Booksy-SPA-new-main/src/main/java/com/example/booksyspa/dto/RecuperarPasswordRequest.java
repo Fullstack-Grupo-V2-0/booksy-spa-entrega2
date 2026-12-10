@@ -12,4 +12,6 @@ public class RecuperarPasswordRequest {
     private String email;
     private String password;
     private String confirmarPassword;
+
+    private String passwordActual;
 }

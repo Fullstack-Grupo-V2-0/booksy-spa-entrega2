@@ -1,5 +1,6 @@
 package com.example.msusuarios.service;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,6 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Service
 public class UsuarioService {
+
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
     @Autowired
     private UsuarioRepository usuarioRepository;
@@ -42,6 +45,7 @@ public class UsuarioService {
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new RuntimeException("Ya existe un usuario con el email: " + usuario.getEmail());
         }
+        usuario.setPassword(encoder.encode(usuario.getPassword()));
         Usuario nuevo = usuarioRepository.save(usuario);
         log.info("Usuario creado con id={}", nuevo.getIdUsuario());
         return nuevo;
@@ -55,7 +59,7 @@ public class UsuarioService {
 
         Optional.ofNullable(datos.getNombre()).ifPresent(existente::setNombre);
         Optional.ofNullable(datos.getEmail()).ifPresent(existente::setEmail);
-        Optional.ofNullable(datos.getPassword()).ifPresent(existente::setPassword);
+        Optional.ofNullable(datos.getPassword()).map(encoder::encode).ifPresent(existente::setPassword);
         Optional.ofNullable(datos.getRol()).ifPresent(existente::setRol);
 
         Usuario actualizado = usuarioRepository.save(existente);
@@ -64,11 +68,14 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void cambiarPassword(String email, String nuevaPassword) {
+    public void cambiarPassword(String email, String actual, String nuevaPassword) {
         log.info("Cambiando contraseña para email={}", email);
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe un usuario con el email " + email));
-        usuario.setPassword(nuevaPassword);
+        if (!encoder.matches(actual, usuario.getPassword())) {
+            throw new org.springframework.security.authentication.BadCredentialsException("Credenciales inválidas");
+        }
+        usuario.setPassword(encoder.encode(nuevaPassword));
         usuarioRepository.save(usuario);
         log.info("Contraseña actualizada para email={}", email);
     }

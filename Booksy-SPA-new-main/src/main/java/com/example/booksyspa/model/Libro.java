@@ -16,6 +16,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -55,10 +56,15 @@ public class Libro {
     @NotNull(message = "El precio no puede ser nulo")
     @DecimalMin(value = "0.0", inclusive = false, message = "El precio debe ser mayor a 0")
     private BigDecimal precio;
-    private String urlDescarga;
 
+    private String urlDescarga;
+    private String imagen;
+
+    @Min(value = 0, message = "El stock no puede ser negativo")
+    private Integer stock = 0;
     @ManyToOne
     @JoinColumn(name = "id_categoria", nullable = false)
+    
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private Categoria categoria;

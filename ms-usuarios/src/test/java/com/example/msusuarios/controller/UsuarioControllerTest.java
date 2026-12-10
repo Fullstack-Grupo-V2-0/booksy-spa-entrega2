@@ -100,7 +100,7 @@ public class UsuarioControllerTest {
 
         mockMvc.perform(post("/api/v1/usuarios")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(usuario)))
+                        .content(objectMapper.writeValueAsString(java.util.Map.of("nombre", usuario.getNombre(), "email", usuario.getEmail(), "rol", usuario.getRol(), "password", "1234"))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.email").value("admin@test.cl"));
     }
@@ -111,7 +111,7 @@ public class UsuarioControllerTest {
 
         mockMvc.perform(put("/api/v1/usuarios/1")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(usuario)))
+                        .content(objectMapper.writeValueAsString(java.util.Map.of("nombre", usuario.getNombre(), "email", usuario.getEmail(), "rol", usuario.getRol(), "password", "1234"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.idUsuario").value(1));
     }

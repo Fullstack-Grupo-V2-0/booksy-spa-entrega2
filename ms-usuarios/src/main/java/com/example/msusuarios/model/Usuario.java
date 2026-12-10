@@ -34,6 +34,8 @@ public class Usuario {
     private String email;
 
     @NotBlank(message = "La contraseña no puede estar vacía")
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
+    @lombok.ToString.Exclude
     private String password;
 
     @NotBlank(message = "El rol no puede estar vacío")

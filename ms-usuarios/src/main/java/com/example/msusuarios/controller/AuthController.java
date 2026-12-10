@@ -17,6 +17,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import java.util.Map;
 import java.util.Optional;
 
@@ -48,6 +50,8 @@ import io.swagger.v3.oas.annotations.media.Content;
     description = "Endpoints encargados de la autenticación de usuarios mediante credenciales y generación de tokens JWT."
 )
 public class AuthController {
+
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
 
     @Autowired
@@ -109,7 +113,7 @@ public class AuthController {
 
        
         if (optUsuario.isEmpty() ||
-            !optUsuario.get().getPassword().equals(request.getPassword())) {
+            !encoder.matches(request.getPassword(), optUsuario.get().getPassword())) {
 
 
             log.warn("Login fallido para email={}", request.getEmail());
@@ -187,12 +191,12 @@ public class AuthController {
 
     @Operation(
         summary = "Recuperar contraseña",
-        description = "Reemplaza la contraseña del usuario con el email indicado. Endpoint público, no requiere token."
+        description = "Requiere el correo y la contraseña actual del titular."
     )
     @ApiResponses(value = {
         @ApiResponse(responseCode = "200", description = "Contraseña actualizada."),
         @ApiResponse(responseCode = "400", description = "Datos inválidos o las contraseñas no coinciden.", content = @Content),
-        @ApiResponse(responseCode = "404", description = "No existe un usuario con ese email.", content = @Content)
+        @ApiResponse(responseCode = "401", description = "Credenciales inválidas.", content = @Content)
     })
     @PostMapping("/recuperar-password")
     public ResponseEntity<?> recuperarPassword(@Valid @RequestBody RecuperarPasswordRequest request) {
@@ -205,10 +209,10 @@ public class AuthController {
         }
 
         try {
-            usuarioService.cambiarPassword(request.getEmail(), request.getPassword());
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("mensaje", "No existe un usuario con ese email"));
+            usuarioService.cambiarPassword(request.getEmail(), request.getPasswordActual(), request.getPassword());
+        } catch (ResourceNotFoundException | org.springframework.security.authentication.BadCredentialsException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("mensaje", "Credenciales inválidas"));
         }
 
         return ResponseEntity.ok(Map.of("mensaje", "Contraseña actualizada correctamente"));
